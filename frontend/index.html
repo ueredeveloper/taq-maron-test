@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Teste da Fonte Meia-Lua</title>
+    <style>
+        @font-face {
+            font-family: 'MinhaFonte';
+            src: url('fonts/MinhaFonte.ttf') format('truetype');
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            padding: 2em;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 2em;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        #font-display {
+            font-family: 'MinhaFonte', monospace; /* Usa sua fonte */
+            font-size: 96px; /* Tamanho grande para visualização */
+            line-height: 1.5;
+            text-align: center;
+            min-height: 150px;
+            padding: 20px;
+            margin-bottom: 1.5em;
+            border: 1px dashed #ccc;
+            border-radius: 8px;
+            background-color: #fafafa;
+            /* Essencial para ativar as ligaturas */
+            font-variant-ligatures: common-ligatures;
+            -webkit-font-feature-settings: "liga" on;
+            font-feature-settings: "liga" on;
+        }
+
+        #text-input {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 24px;
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Teste de Fonte com Ligatura</h1>
+        <p>Digite "dt", "td", "at", "ta", etc., no campo abaixo para ver as ligaturas renderizadas em tempo real.</p>
+        <div id="font-display">dt td d t</div>
+
+        <form onsubmit="return false;">
+            <label for="text-input"><b>Digite aqui:</b></label>
+            <input type="text" id="text-input" value="dt td d t" autocomplete="off" autofocus>
+        </form>
+
+    <script>
+        const textInput = document.getElementById('text-input');
+        const fontDisplay = document.getElementById('font-display');
+
+        // Função para atualizar o display
+        const updateDisplay = () => {
+            fontDisplay.textContent = textInput.value;
+        };
+
+        // Atualiza o display quando o input muda
+        textInput.addEventListener('input', updateDisplay);
+
+        // Inicializa o display com o valor inicial do input
+        updateDisplay();
+    </script>
+</body>
+</html>

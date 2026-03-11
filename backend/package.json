@@ -1,0 +1,9 @@
+{
+  "name": "minha-fonte-backend",
+  "version": "1.0.0",
+  "description": "Módulo para criar a fonte customizada. Gerenciado pelo projeto raiz.",
+  "main": "server.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
